@@ -1,0 +1,100 @@
+# Updating the plugin
+
+Updates bring fixes, new products and changes from the certificate authorities, so it pays to stay current. The plugin makes this easy: it checks once a day whether a new release exists and can install it with one click: it downloads the release, verifies its signature and every file, backs up the running version, swaps the plugin folders, upgrades the database and checks that the new version starts. If it does not start, the previous version is put back by itself. Where the server does not allow an automatic update, the page explains why and you update by hand. Your settings, products and orders are in the database and are kept in both cases.
+
+![Module update page](https://raw.githubusercontent.com/wiki/thestores/whmcs/images/module-update.png)
+*Installed and newest version, the release notes, the server checks and the Install button.*
+
+> **Tip** - Read the release notes, install updates when you can watch the result (not right before a weekend), and keep your own changes in the `overrides` folders (see [Customization](Customization)) so an update never removes them.
+
+## Where to find it
+
+When a new version exists, the dashboard shows "Version X of the module is available" with **Review and install**. That link opens the **Module update** page. The page shows:
+
+- **Installed version**, **Newest release** with its **Release notes**, and **Last checked** (with **Check now**);
+- **Server checks** (see below);
+- the **Install version X** button (only for the WHMCS role Full Administrator);
+- **Previous version** with the rollback button, when a backup exists;
+- **Update history**.
+
+Releases come from the GitHub releases of [thestores/whmcs](https://github.com/thestores/whmcs/releases). Each release carries a signed list of its files.
+
+## Server checks
+
+| Check | What a failure means |
+|-------|---------------------|
+| Release signature can be verified / Release verified | Every release is signed. The plugin installs only a release whose signature matches the keys built into it, and checks every file against the signed list. |
+| Release can be installed automatically | The release allows a one-click install. |
+| PHP version, WHMCS version, PHP extensions | The new version's requirements. |
+| Operating system | Windows servers cannot swap folders in use: update by hand. |
+| Module folders writable | PHP must be able to write to both plugin folders and to `modules/`. |
+| Module folders on one disk | The folders are swapped by renaming, which needs one disk. |
+| Free disk space | Room for the download and the backup. |
+| OPcache | OPcache that never rechecks files would keep the old code: ask your host to restart PHP after a manual update. |
+| No other update running | |
+| Server can check the new version | The site must be able to reach itself over HTTP(S) to test the new version. |
+| No files changed by hand | Files you changed in the plugin folders will be replaced. Only a warning: keep your changes in the `overrides` folders (see [Customization](Customization)). |
+
+## How to install an update
+
+1. Read the release notes.
+2. Check that all server checks pass.
+3. Click **Install version X** and confirm. Keep the page open.
+4. The three steps run one after the other:
+   - **Download and verify the release**
+   - **Back up the running version** (the last 3 backups are kept)
+   - **Install, upgrade and check** - the plugin folders are swapped by renaming (never by copying), the database is upgraded, and every PHP file and the plugin start are checked in a separate request.
+5. The page says "The module was updated to version X". The administrators also get an e-mail, and the update is written to the activity log.
+
+The plugin stays usable until the last step, which takes a few seconds. Scheduled jobs pause during the swap.
+
+## How to roll back
+
+Under **Previous version**, click **Roll back to X** and confirm. The files of the previous version are put back; settings and data stay as they are. A rollback is not offered when the newer version changed the database in a way the older one cannot work with.
+
+## Manual update
+
+Use it when the page says an automatic update is not possible.
+
+1. Download the ZIP from the link on the Module update page, or from the [releases on GitHub](https://github.com/thestores/whmcs/releases) (current: `TheSSLStore_Plugin_2.11.0.zip`).
+2. Make a backup of `modules/addons/TSSPlugin` and `modules/servers/TSSPlugin`, including your `overrides` folders.
+3. Upload the new `modules/addons/TSSPlugin` and `modules/servers/TSSPlugin` over the old ones.
+4. Put your `overrides` folders back if they were replaced.
+5. Open the plugin in WHMCS. WHMCS runs the plugin's database upgrade by itself when the version changes; you do not need to deactivate and activate the addon.
+6. If pages show errors, ask your host to restart PHP (OPcache).
+
+> Files are not deleted by an upload. When release notes say a file was removed for security reasons, delete it by hand.
+
+## Command line
+
+Hosting staff can update from the server, from the WHMCS folder:
+
+```bash
+php modules/addons/TSSPlugin/cron/cron.php ModuleUpdate             # check and show the newest release
+php modules/addons/TSSPlugin/cron/cron.php ModuleUpdate --install   # download, verify, back up and install it
+php modules/addons/TSSPlugin/cron/cron.php ModuleUpdate --rollback  # put the previous version back
+```
+
+The command checks the new version itself, like the page.
+
+## If an update stopped half way
+
+If the server died during the swap and the plugin is missing, run:
+
+```bash
+php modules/.tssplugin-update/recover.php
+```
+
+(from the WHMCS folder). The plugin also repairs this by itself on a later page load. The Module update page shows the exact path.
+
+## Upgrading from version 1.x
+
+Versions before 1.4.0 used the folder `tssmodule` (lowercase). Delete those folders before uploading `TSSPlugin`, then activate the plugin under its new name in **System Settings > Addon Modules**; products, settings and credentials are moved over. See [Installation](Installation). Since 2.0.0 the plugin's admin pages use their own styles and URLs (`mod-page`, `mod-action`): bookmarks of admin pages made before 2.0.0 open the dashboard, and template or CSS changes from earlier versions must be checked against the new names.
+
+> This section is about earlier versions of the TheSSLStore Plugin itself. Coming from the old TheSSLStore WHMCS module (thesslstorefullv2)? That is a migration, not an update: see [Migration from the Legacy Module](Migration-from-the-Legacy-Module).
+
+## Related pages
+
+- [Troubleshooting: AutoInstall and Updates](Troubleshooting-AutoInstall-and-Updates#updates)
+- [Customization](Customization)
+- [Installation](Installation)

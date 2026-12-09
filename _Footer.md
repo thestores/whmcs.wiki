@@ -1,0 +1,1 @@
+TheSSLStore Plugin for WHMCS - documentation for version 2.11.x. [Quick Start](Quick-Start) | [Best Practices](Best-Practices) | [Troubleshooting](Troubleshooting) | [Releases](https://github.com/thestores/whmcs/releases)

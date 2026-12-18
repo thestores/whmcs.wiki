@@ -13,7 +13,7 @@ The ZIP holds two folders that work as one product:
 
 ## How to download the plugin
 
-1. Open the [releases on GitHub](https://github.com/thestores/whmcs/releases) and download the ZIP of the latest release (for version 2.12.0: `TheSSLStore_Plugin_2.12.0.zip`).
+1. Open the [releases on GitHub](https://github.com/thestores/whmcs/releases) and download the ZIP of the latest release (for version 2.13.0: `TheSSLStore_Plugin_2.13.0.zip`).
 2. Unpack it on your computer. You get a `modules` folder with `modules/addons/TSSPlugin` and `modules/servers/TSSPlugin`.
 
 ## How to upload the files

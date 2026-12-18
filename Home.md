@@ -6,7 +6,7 @@ The TheSSLStore Plugin connects WHMCS to your TheSSLStore partner account. Your 
 
 TheSSLStore sells certificates of the major certificate authorities: DigiCert, Sectigo (Comodo), GeoTrust, Thawte and RapidSSL. See [About TheSSLStore](About-TheSSLStore).
 
-**Latest version:** 2.11.0 (9 December 2026). Download `TheSSLStore_Plugin_2.11.0.zip` from the [releases on GitHub](https://github.com/thestores/whmcs/releases).
+**Latest version:** 2.12.0 (18 December 2026). Download `TheSSLStore_Plugin_2.12.0.zip` from the [releases on GitHub](https://github.com/thestores/whmcs/releases).
 **Requires:** PHP 8.1+ and WHMCS 8.6+, works with WHMCS 9.x ([Requirements](Requirements)).
 
 ![TheSSLStore Plugin dashboard](https://raw.githubusercontent.com/wiki/thestores/whmcs/images/dashboard.png)

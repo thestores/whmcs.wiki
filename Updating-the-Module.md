@@ -56,7 +56,7 @@ Under **Previous version**, click **Roll back to X** and confirm. The files of t
 
 Use it when the page says an automatic update is not possible.
 
-1. Download the ZIP from the link on the Module update page, or from the [releases on GitHub](https://github.com/thestores/whmcs/releases) (current: `TheSSLStore_Plugin_2.11.0.zip`).
+1. Download the ZIP from the link on the Module update page, or from the [releases on GitHub](https://github.com/thestores/whmcs/releases) (current: `TheSSLStore_Plugin_2.12.0.zip`).
 2. Make a backup of `modules/addons/TSSPlugin` and `modules/servers/TSSPlugin`, including your `overrides` folders.
 3. Upload the new `modules/addons/TSSPlugin` and `modules/servers/TSSPlugin` over the old ones.
 4. Put your `overrides` folders back if they were replaced.

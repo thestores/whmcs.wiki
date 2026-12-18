@@ -8,7 +8,7 @@ This page takes you from an empty WHMCS to a certificate your clients can buy, i
 
 ## Step 1. Install and activate (5 min)
 
-1. Download `TheSSLStore_Plugin_2.11.0.zip` from the [releases on GitHub](https://github.com/thestores/whmcs/releases) and upload both folders: `modules/addons/TSSPlugin` and `modules/servers/TSSPlugin`.
+1. Download `TheSSLStore_Plugin_2.12.0.zip` from the [releases on GitHub](https://github.com/thestores/whmcs/releases) and upload both folders: `modules/addons/TSSPlugin` and `modules/servers/TSSPlugin`.
 2. In WHMCS, **System Settings > Addon Modules**: activate **TheSSLStore Plugin**, click **Configure**, and give your administrator role access.
 
 Details: [Installation](Installation).

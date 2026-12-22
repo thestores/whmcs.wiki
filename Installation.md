@@ -13,7 +13,7 @@ The ZIP holds two folders that work as one product:
 
 ## How to download the plugin
 
-1. Open the [releases on GitHub](https://github.com/thestores/whmcs/releases) and download the ZIP of the latest release (for version 2.13.0: `TheSSLStore_Plugin_2.13.0.zip`).
+1. Open the [releases on GitHub](https://github.com/thestores/whmcs/releases) and download the ZIP of the latest release (for version 2.15.1: `TheSSLStore_Plugin_2.15.1.zip`).
 2. Unpack it on your computer. You get a `modules` folder with `modules/addons/TSSPlugin` and `modules/servers/TSSPlugin`.
 
 ## How to upload the files
@@ -21,7 +21,9 @@ The ZIP holds two folders that work as one product:
 1. Connect to your WHMCS server (SFTP, SSH or the file manager of your hosting panel).
 2. Upload `modules/addons/TSSPlugin` into the `modules/addons/` folder of your WHMCS.
 3. Upload `modules/servers/TSSPlugin` into the `modules/servers/` folder of your WHMCS.
-4. Make sure the files belong to the user PHP runs as, and that PHP can write to `modules/addons/TSSPlugin/storage`. If the compatibility check later reports "Storage folders", it shows the exact command to fix the permissions.
+4. Make sure the files belong to the user PHP runs as, and that PHP can write to `modules/addons/TSSPlugin/storage`. If the compatibility check later reports "Storage folders", it shows the exact command to fix the permissions. The usual permissions are 755 for folders and 644 for files; nothing in the two folders should be writable for every user of the server.
+
+> **Watch out** - Did you unpack a ZIP of version 2.15.0 or older directly on the server? Its files could be writable for every user there. Set 755 for folders and 644 for files in `modules/addons/TSSPlugin` and `modules/servers/TSSPlugin`. Since 2.15.1 the ZIP sets these permissions itself. If you unpack it as another user (for example root), change the owner of both folders to the user PHP runs as: one-click updates need it.
 
 ## How to activate the addon
 

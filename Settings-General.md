@@ -14,12 +14,14 @@ The client area pages are there to save you support tickets. Clients see their c
 - You want the SSL menu on fewer (or more) client area pages, or a different "Expires Soon" window.
 - You know the plugin well and want less explanatory text in the admin area.
 - You cancel orders at TheSSLStore by hand and don't want terminations to do it.
+- You want to check a client's cancellation before the certificate is cancelled.
 
 ## Recommended setup
 
 - Keep **SSL Summary**, **SSL Certificates By Domain** and **SSL Tools For Clients** on.
 - Set **Expires Soon** to the same number of days as your first expiry reminder (see [Renewals settings](Settings-SSL-Renewals)), so the client sees the same window in the client area and in the e-mails.
 - Keep **Cancel Vendor Order On Terminate** on.
+- Keep **Clients Cancel Certificates At Once** on if clients may cancel by themselves. Turn it off to get a WHMCS cancellation request first.
 
 > **Watch out:** WHMCS terminates unpaid services with its own rule (**System Settings > Automation Settings**, "Terminate after X days"). With **Cancel Vendor Order On Terminate** on, such a termination also cancels the order at TheSSLStore. That is usually what you want: you stop being responsible for an order nobody paid for. Turn it off only if you cancel orders at TheSSLStore by hand.
 
@@ -49,6 +51,9 @@ See [Client Area](Client-Area) for what these pages look like.
 | Setting | What it does | Default | Recommended |
 |---------|-------------|---------|-------------|
 | Cancel Vendor Order On Terminate | Terminating the service in WHMCS also cancels the certificate order or subscription at TheSSLStore. | On | On |
+| Clients Cancel Certificates At Once | **Yes**: the Cancel button in the client area cancels the certificate or subscription at TheSSLStore immediately. **No**: the button opens the WHMCS cancellation request, and the order is cancelled when the service is terminated. This applies to certificates, ACME and AutoInstall SSL. | Yes | Your choice |
+
+> **Watch out:** With **No**, two other settings must be on. Cancellation requests in WHMCS (**System Settings > General Settings > Other**): without them clients see no Cancel button. And **Cancel Vendor Order On Terminate**: without it the termination does not cancel the order at TheSSLStore.
 
 ## Common questions
 
